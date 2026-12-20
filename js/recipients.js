@@ -411,7 +411,7 @@ My prayer is that God continues to bless your efforts, grant you wisdom and open
     secretCode: 'B3X8UG',
     theme: { primary: '', secondary: '', background: '' },
     character: {
-        welcome: 'assets/characters/Lawrence_chibi.svg', thinking: '', walking: 'assets/characters/Lawrence_chibi_walking.svg', success: 'assets/characters/Lawrence_chibi_celebration.svg',
+        welcome: 'assets/characters/Lawrence_chibi.svg', thinking: '', walking: 'assets/characters/Lawrence_chibi_walking.svg', success: 'assets/characters/Lawrence_chibi_celebration.png',
         letterPoses: ['', '', '', '']
     },
     animal: { name: 'Dolphin', emoji: '🐬', image: '', why: 'Social, smart and always bringing good energy.' },
@@ -652,7 +652,7 @@ May God continue to guide you, protect your heart and bless every beautiful thin
     secretCode: 'T7Y4KN',                       // replace with the real code
     theme: { primary: '', secondary: '', background: '' },
     character: {
-        welcome: 'assets/characters/Ash_chibi.svg', thinking: '', walking: 'assets/characters/Ash_chibi_walking.svg', success: 'assets/characters/Ash_chibi_celebration.svg',
+        welcome: 'assets/characters/Ash_chibi.png', thinking: '', walking: 'assets/characters/Ash_chibi_walking.svg', success: 'assets/characters/Ash_chibi_celebration.svg',
         letterPoses: ['', '', '', '']
     },
     animal: { name: 'Horse', emoji: '🐴', image: '', why: 'Driven, graceful and built to go the distance.' },
