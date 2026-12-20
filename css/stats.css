@@ -1,0 +1,232 @@
+/* ---------- character / stats stage ---------- */
+.stats-stage{
+    position: relative;
+    z-index: 10;
+    height: 100dvh;
+    display: grid;
+    place-content: safe center;
+    justify-items: center;
+    gap: clamp(10px, 2vh, 20px);
+    padding: 20px;
+    text-align: center;
+    color: #fff;
+    overflow-y: auto;
+    transition: opacity .6s, visibility .6s;
+    animation: stageIn .7s ease both;
+}
+.stats-stage.is-hidden{ opacity: 0; visibility: hidden; animation: none; }
+
+.unlock-banner{
+    font-size: clamp(.8rem, 1.6vw, .95rem);
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #ffe9a8;
+    text-shadow: 0 0 14px rgba(255,233,168,.6);
+}
+
+.stats-head{ display: grid; gap: 4px; justify-items: center; }
+.stats-name{
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: .03em;
+    text-shadow: 0 2px 16px rgba(6,12,30,.9);
+}
+.stats-title{
+    font-size: .85rem;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.7);
+}
+
+/* ----- diagram: traits | character | traits ----- */
+.stats-diagram{
+    position: relative;
+    width: min(96vw, 900px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: clamp(36px, 7vw, 90px);
+    align-items: stretch;
+}
+
+.stats-figure{
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+.stats-figure::before{
+    content: "";
+    position: absolute;
+    inset: -12% -40%;
+    background: radial-gradient(ellipse at center, rgba(190,215,255,.22), transparent 65%);
+    pointer-events: none;
+}
+.stats-character{
+    position: relative;
+    z-index: 1;
+    height: min(44vh, 380px);
+    aspect-ratio: 3 / 4;
+    animation: charFloat 5s ease-in-out infinite;
+}
+.stats-character img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 14px rgba(200,220,255,.35));
+}
+.stats-character.placeholder{
+    display: grid;
+    place-items: center;
+    border: 1.5px dashed rgba(255,255,255,.45);
+    border-radius: 24px;
+    font-size: .85rem;
+    color: rgba(255,255,255,.6);
+}
+@keyframes charFloat{
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+/* ----- traits: plain text ----- */
+.stats-side{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+}
+.stats-left  { text-align: right; align-items: flex-end; }
+.stats-right { text-align: left;  align-items: flex-start; }
+
+.stats-left  .stat:nth-child(even){ margin-right: clamp(0px, 3vw, 36px); }
+.stats-right .stat:nth-child(even){ margin-left:  clamp(0px, 3vw, 36px); }
+
+.stat{
+    font-size: clamp(.8rem, 1.7vw, 1.1rem);
+    font-weight: 500;
+    letter-spacing: .1em;
+    line-height: 1.3;
+    text-shadow: 0 2px 12px rgba(6,12,30,.9);
+    opacity: 0;
+    animation: statIn .5s ease var(--d, 0ms) both;
+}
+@keyframes statIn{ to { opacity: 1; } }
+
+/* ----- dashed lines that grow out of the character ----- */
+.stats-lines{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* the visible dashed line */
+.stats-lines .dash{
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.5;
+    stroke-dasharray: 6 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* the hidden mask path that "draws" the line (solid, so the dashes stay dashed) */
+.stats-lines .grow{
+    fill: none;
+    stroke: #fff;
+    stroke-width: 6;
+    transition: stroke-dashoffset .6s ease-out var(--d, 0ms);
+}
+.stats-lines.on .grow{ stroke-dashoffset: 0 !important; }
+
+/* dots: start dot pops in first, end dot when the line arrives */
+.stats-lines circle{
+    fill: #fff;
+    filter: drop-shadow(0 0 4px rgba(255,255,255,.9));
+    opacity: 0;
+    transition: opacity .3s var(--d, 0ms);
+}
+.stats-lines circle.dot-end{
+    transition-delay: calc(var(--d, 0ms) + .55s);
+}
+.stats-lines.on circle{ opacity: 1; }
+
+@media (max-width: 520px){
+    .stats-diagram{ column-gap: 24px; }
+    .stats-character{ height: min(34vh, 260px); }
+    .stat{ letter-spacing: .05em; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .stats-stage{ animation: none; }
+    .stats-character{ animation: none; }
+    .stat{ animation: none; opacity: 1; }
+    .stats-lines .grow,
+    .stats-lines circle{ transition: none; }
+}
+
+/* ---------- buttons ---------- */
+.btn{
+    height: 46px;
+    padding: 0 28px;
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,.85);
+    border-radius: 999px;
+    color: #fff;
+    font: inherit;
+    font-size: 1rem;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: background .2s, box-shadow .2s, transform .2s;
+}
+.btn:hover:not(:disabled){ background: rgba(255,255,255,.14); box-shadow: 0 0 16px rgba(255,255,255,.25); }
+.btn:focus-visible{ outline: 2px solid #ffe9a8; outline-offset: 3px; }
+.btn:disabled{ opacity: .4; cursor: default; }
+
+/* main call-to-action: solid white pill, soft pulse, arrow that nudges on hover */
+.btn.btn-primary{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 54px;
+    padding: 0 32px;
+    background: #fff;
+    border: 0;
+    color: #0a1330;
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    box-shadow: 0 0 0 0 rgba(255,255,255,.45), 0 8px 24px -6px rgba(190,215,255,.55);
+    animation: btnPulse 2.8s ease-in-out infinite;
+}
+.btn.btn-primary svg{
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s;
+}
+.btn.btn-primary:hover:not(:disabled){
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 4px rgba(255,255,255,.18), 0 12px 28px -6px rgba(190,215,255,.75);
+}
+.btn.btn-primary:hover:not(:disabled) svg{ transform: translateX(4px); }
+.btn.btn-primary:active:not(:disabled){ transform: translateY(0); }
+
+@keyframes btnPulse{
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.45), 0 8px 24px -6px rgba(190,215,255,.55); }
+    50%      { box-shadow: 0 0 0 10px rgba(255,255,255,0), 0 8px 24px -6px rgba(190,215,255,.55); }
+}
+@media (prefers-reduced-motion: reduce){
+    .btn.btn-primary{ animation: none; }
+}

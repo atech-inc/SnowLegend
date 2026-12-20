@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/stats.css">
+    <link rel="stylesheet" href="css/maze-standalone.css">
+    <link rel="stylesheet" href="css/letter.css">
+    <link rel="stylesheet" href="css/intro.css">
+    <link rel="stylesheet" href="css/reward.css">
+    <link rel="stylesheet" href="css/extras.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Christmas Suprise</title>
+</head>
+<body>
+   <section class="bottom-scene">
+
+      <!-- background layer -->
+      <img class="mountain mountain-left"  src="assets/background/mountains.png" alt="">
+      <img class="mountain mountain-right" src="assets/background/mountains.png" alt="">
+
+      <!-- tree row (front layer) -->
+      <div class="tree-line">
+         <img class="tree t1"  src="assets/background/PineTree.png" alt="">
+         <img class="tree t2"  src="assets/background/PineTree.png" alt="">
+         <img class="tree t3"  src="assets/background/PineTree.png" alt="">
+         <img class="tree t4"  src="assets/background/PineTree.png" alt="">
+         <img class="tree t5"  src="assets/background/PineTree.png" alt="">
+         <img class="tree t6"  src="assets/background/PineTree.png" alt="">
+         <img class="tree t7"  src="assets/background/PineTree.png" alt="">
+         <img class="tree t8"  src="assets/background/PineTree.png" alt="">
+      </div>
+
+      <!-- Santa's sleigh (flies across the sky) -->
+        <div class="sleigh-track">
+        <img class="sleigh" src="assets/background/Santa.png" alt="">
+        </div>
+
+        <div class="stars" id="stars"></div>
+
+        <div class="moon">
+        <img src="assets/background/Moon.png" alt="">
+        </div>
+
+        <canvas id="snow"></canvas>
+
+   </section>
+
+    <main class="welcome">
+      <h1 class="welcome-title">Enter your password</h1>
+
+      <form class="code-form" id="codeForm" autocomplete="off">
+         <div class="code-row" id="codeRow" aria-label="Secret code"></div>
+         <p class="code-message" id="codeMessage" role="status" aria-live="polite"></p>
+      </form>
+   </main>
+
+<section class="stats-stage" id="statsStage" hidden>
+   <p class="unlock-banner">Character unlocked</p>
+
+   <div class="stats-head">
+      <h2 class="stats-name" id="statsName"></h2>
+     <p class="stats-title" id="statsTitle"></p>
+<div class="spirit" id="spirit" hidden>
+   <span class="spirit-icon" id="spiritIcon" aria-hidden="true"></span>
+   <span class="spirit-text">
+      <small>Spirit animal</small>
+      <b id="spiritName"></b>
+      <em id="spiritWhy"></em>
+   </span>
+</div>
+   </div>
+
+   <div class="stats-diagram" id="statsDiagram">
+      <svg class="stats-lines" id="statsLines" aria-hidden="true"></svg>
+
+      <ul class="stats-side stats-left"  id="statsLeft"></ul>
+
+      <div class="stats-figure">
+         <div class="stats-character" id="statsCharacter"></div>
+      </div>
+
+      <ul class="stats-side stats-right" id="statsRight"></ul>
+   </div>
+
+   <button type="button" class="btn btn-primary" id="startChallengeBtn">
+      <span>Start the challenge</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+   </button>
+</section>
+
+<section class="intro-stage" id="introStage" hidden>
+   <div class="intro-scene">
+      <div class="bubble" id="bubble" role="button" tabindex="0">
+         <p class="bubble-text"><span id="bubbleTyped"></span><span class="rest" id="bubbleRest"></span></p>
+         <span class="bubble-next" id="bubbleNext" aria-hidden="true"></span>
+      </div>
+      <div class="intro-sender" id="introSender"></div>
+   </div>
+
+   <div class="lantern-pick" id="lanternPick" hidden>
+      <p class="pick-label">Pick your lantern colour</p>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Lantern colour"></div>
+      <p class="swatch-name" id="swatchName"></p>
+      <button type="button" class="btn btn-primary" id="introGoBtn">
+         <span>Enter the woods</span>
+         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+   </div>
+</section>
+
+<section class="puzzle" id="puzzle" hidden>
+   <p class="speech" id="puzzleSpeech"></p>
+
+   <div class="puzzle-card" id="puzzleCard">
+      <p class="puzzle-prompt" id="puzzlePrompt"></p>
+      <div class="maze-area" id="mazeArea"></div>
+      <button type="button" class="hint-btn" id="hintBtn">Show me the way</button>
+      <p class="puzzle-feedback" id="puzzleFeedback" role="status" aria-live="polite"></p>
+   </div>
+</section>
+
+<section class="quest-stage" id="questStage" hidden>
+   <p class="unlock-banner">Quest complete</p>
+
+   <div class="quest-card" id="questCard">
+      <div class="quest-badge">
+         <svg class="badge-medal" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M22 6l10 20 10-20"/>
+            <circle cx="32" cy="38" r="17"/>
+            <polygon points="32,28 35,34.5 42,35.3 36.8,40 38.3,47 32,43.4 25.7,47 27.2,40 22,35.3 29,34.5"/>
+         </svg>
+         <h2 class="badge-name" id="badgeName"></h2>
+         <p class="badge-note" id="badgeNote"></p>
+      </div>
+
+      <div class="quest-body">
+         <ul class="quest-stats">
+            <li style="--i:0"><span>Time</span><b id="qTime"></b></li>
+            <li style="--i:1"><span>Steps</span><b id="qSteps"></b></li>
+            <li style="--i:2"><span>Stars</span><b id="qStars"></b></li>
+            <li style="--i:3"><span>Hints used</span><b id="qHints"></b></li>
+         </ul>
+
+         <div class="memory-jar" id="memoryJar">
+            <p class="jar-title">Memory jar</p>
+            <svg class="jar-svg" viewBox="0 0 120 150" aria-hidden="true">
+               <path class="jar-glass" d="M34 26h52v14c14 4 18 14 18 26v62c0 8-6 14-14 14H30c-8 0-14-6-14-14V66c0-12 4-22 18-26z"/>
+               <rect class="jar-lid" x="28" y="10" width="64" height="16" rx="4"/>
+               <g id="jarStars"></g>
+            </svg>
+            <ul class="jar-notes" id="jarNotes"></ul>
+         </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="questNextBtn">
+         <span>Continue</span>
+         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+   </div>
+</section>
+
+<section class="card-stage" id="cardStage" hidden>
+   <p class="unlock-banner">New card collected</p>
+
+   <div class="trade-card" id="tradeCard">
+      <div class="tc-top">
+         <span id="tcRarity"></span>
+         <span id="tcNo"></span>
+      </div>
+      <div class="tc-art" id="tcArt"></div>
+      <h2 class="tc-name" id="tcName"></h2>
+      <p class="tc-title" id="tcTitle"></p>
+      <ul class="tc-traits" id="tcTraits"></ul>
+      <p class="tc-foot" id="tcFoot"></p>
+   </div>
+
+   <div class="card-actions">
+      <button type="button" class="btn" id="cardSaveBtn">Save card</button>
+      <button type="button" class="btn btn-primary" id="cardNextBtn">
+         <span>Open your present</span>
+         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+   </div>
+   <p class="card-note" id="cardNote" role="status" aria-live="polite"></p>
+</section>
+
+<section class="letter-stage" id="letterStage" hidden>
+
+   <!-- the sleigh flies across this layer -->
+   <div class="drop-layer" id="dropLayer" aria-hidden="true" hidden></div>
+
+   <!-- step 1: you, holding a present -->
+   <div class="gift-step" id="giftStep">
+      <p class="speech" id="giftSpeech"></p>
+
+      <div class="sender-wrap" id="senderWrap">
+         <button type="button" class="sender" id="senderBtn" aria-label="Open your present">
+            <span class="sender-art" id="senderArt"></span>
+         </button>
+         <div class="burst" id="burst" aria-hidden="true"></div>
+      </div>
+
+      <p class="tap-hint" id="tapHint">Tap to open your present</p>
+   </div>
+
+   <!-- step 2: the letter, with their character posing around it -->
+   <div class="letter-scene" id="letterScene" hidden>
+     <article class="letter" id="letter" tabindex="-1">
+   <p class="letter-kicker">A letter for you</p>
+   <p class="skip-hint" id="skipHint" hidden>Tap to show it all</p>
+   <h2 class="letter-title tw" id="letterTitle"></h2>
+   <div class="letter-divider"></div>
+   <div class="letter-body" id="letterBody"></div>
+   <p class="letter-closing tw" id="letterClosing"></p>
+   <p class="letter-from tw" id="letterFrom"></p>
+   <p class="letter-ps tw" id="letterPs"></p>
+
+   <div class="scratch" id="scratch" hidden>
+      <p class="scratch-label">One more thing...</p>
+      <div class="scratch-box" id="scratchBox">
+         <p class="scratch-text" id="scratchText"></p>
+         <canvas class="scratch-canvas" id="scratchCanvas" role="button" tabindex="0"
+                 aria-label="Rub the snow away to reveal a hidden line. Press Enter to reveal it."></canvas>
+         <span class="scratch-hint" id="scratchHint">Rub the snow away</span>
+      </div>
+   </div>
+
+   <button type="button" class="replay-btn" id="replayBtn" hidden>Start again</button>
+</article>
+   </div>
+
+</section>
+<div class="secret-overlay" id="secretOverlay" hidden>
+   <div class="secret-card" id="secretCard" role="dialog" aria-modal="true" aria-labelledby="secretTitle" tabindex="-1">
+      <p class="secret-kicker">A little secret</p>
+      <h2 class="secret-title" id="secretTitle"></h2>
+      <p class="secret-text" id="secretText"></p>
+      <button type="button" class="btn" id="secretClose">Close</button>
+   </div>
+</div>
+<div class="shooting-star" id="shootingStar" aria-hidden="true"></div>
+</body>
+<script src="js/recipients.js"></script>
+<script src="js/authentication.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/challanges.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/reward.js"></script>
+<script src="js/letter.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/main.js"></script>
+</html>

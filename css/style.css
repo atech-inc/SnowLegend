@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Urbanist", sans-serif;
+}
+
+body{
+    background: #060c1e;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.bottom-scene{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* ---------- mountains: background layer ---------- */
+.mountain{
+    position: absolute;
+    bottom: 0;
+    width: 45%;
+    height: auto;
+    opacity: .5;              /* softer so they sit behind the trees */
+    mix-blend-mode: screen;
+    z-index: 1;
+}
+.mountain-left  { left: 0; }
+.mountain-right { right: 0; transform: scaleX(-1); }
+
+/* ---------- trees: front layer ---------- */
+.tree-line{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;           /* all trunks sit on the bottom edge */
+    justify-content: space-between;
+    padding: 0 2%;
+    z-index: 2;
+}
+
+.tree{
+    width: auto;
+    mix-blend-mode: screen;
+    flex-shrink: 0;
+    margin: 0 -1.5%;                  /* slight overlap between neighbours */
+}
+
+/* sizes in a pattern: big, small, medium... heights follow the screen */
+.t1 { height: 34vh; }
+.t2 { height: 22vh; transform: scaleX(-1); }
+.t3 { height: 28vh; }
+.t4 { height: 18vh; transform: scaleX(-1); }
+.t5 { height: 20vh; }
+.t6 { height: 30vh; transform: scaleX(-1); }
+.t7 { height: 23vh; }
+.t8 { height: 36vh; transform: scaleX(-1); }
+
+
+/* ---------- Santa's sleigh ---------- */
+.sleigh-track{
+    position: absolute;
+    top: 8%;                 /* height in the sky */
+    left: 0;
+    width: 100%;
+    z-index: 2;
+    overflow: visible;
+}
+
+.sleigh{
+    position: absolute;
+    left: 0;
+    height: 16vh;            /* size of the sleigh */
+    width: auto;
+    opacity: .85;
+    mix-blend-mode: screen;
+    animation:
+        fly 38s linear infinite,
+        bob 4s ease-in-out infinite;
+}
+
+/* ---------- stars ---------- */
+.stars{
+    position: absolute;
+    inset: 0 0 35% 0;        /* sky only, not behind the ground */
+    z-index: 0;
+}
+
+.star{
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* a few bigger stars get a soft glow */
+.star.glow{
+    box-shadow: 0 0 6px 1px rgba(200, 220, 255, .7);
+}
+
+@keyframes twinkle{
+    0%, 100% { opacity: var(--max, .9); transform: scale(1); }
+    50%      { opacity: .15;            transform: scale(.6); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .star{ animation: none; }
+}
+
+
+/* ---------- moon ---------- */
+.moon{
+    position: absolute;
+    top: 5%;
+    right: 6%;
+    width: clamp(70px, 11vw, 170px);   /* scales with the screen */
+    aspect-ratio: 1;
+    z-index: 1;
+}
+
+/* soft glow behind the outline */
+.moon::before{
+    content: "";
+    position: absolute;
+    inset: -60%;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(190, 215, 255, .28) 0%,
+        rgba(190, 215, 255, .10) 40%,
+        transparent 70%);
+    animation: moonGlow 8s ease-in-out infinite;
+}
+
+.moon img{
+    position: relative;
+    width: 100%;
+    height: auto;
+    display: block;
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 0 8px rgba(200, 220, 255, .5));
+}
+
+@keyframes moonGlow{
+    0%, 100% { opacity: .20; transform: scale(1); }
+    50%      { opacity: 1;   transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .moon::before{ animation: none; }
+}
+
+/* ---------- snow ---------- */
+#snow{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;              /* in front of trees, mountains and moon */
+    pointer-events: none;
+}
+
+/* ---------- welcome content ---------- */
+.welcome{
+    position: relative;
+    z-index: 10;                 /* above the scene and the snow */
+    height: 100dvh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 28px;
+    padding: 24px;
+    text-align: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #fff;
+}
+
+.welcome-title{
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 500;
+    letter-spacing: .02em;
+    text-shadow: 0 2px 18px rgba(6, 12, 30, .9);
+}
+
+/* ---------- connected code boxes ---------- */
+.code-row{
+    display: flex;      
+    gap: clamp(8px, 1.4vw, 16px);          /* no gap: boxes touch each other */
+}
+
+.code-row input{
+    width: clamp(40px, 6vw, 58px);
+    height: clamp(54px, 8vw, 72px);
+    background: transparent;
+    border: 0;                                   /* no top, left or right border */
+    border-bottom: 2px solid rgba(255,255,255,.45);
+    border-radius: 0;
+    color: #fff;
+    font: inherit;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    text-align: center;
+    text-transform: uppercase;
+    caret-color: #fff;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    
+}
+
+.code-row input:focus{
+    border-bottom-color: #fff;
+    background: rgba(255,255,255,.06);
+    box-shadow: 0 6px 14px -8px rgba(190,215,255,.9);
+}
+
+.code-row input.filled{
+    border-bottom-color: rgba(255,255,255,.9);
+}
+
+/* wrong code */
+.code-row.error{
+    animation: shake .4s;
+}
+.code-row.error input{
+    border-bottom-color: #ff8a8a;
+}
+
+/* right code */
+.code-row.ok input{
+    border-bottom-color: #8dffc0;
+    box-shadow: 0 6px 14px -8px rgba(141,255,192,.9);
+}
+
+.code-message{
+    min-height: 1.4em;
+    font-size: 1rem;
+    color: #ffb3b3;
+    text-shadow: 0 2px 12px rgba(6,12,30,.9);
+}
+.code-message.ok{ color: #8dffc0; }
+
+@keyframes shake{
+    0%,100% { transform: translateX(0); }
+    20%     { transform: translateX(-8px); }
+    40%     { transform: translateX(8px); }
+    60%     { transform: translateX(-5px); }
+    80%     { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .code-row.error{ animation: none; }
+}
+
+/* ---------- stage switching ---------- */
+.welcome{ transition: opacity .6s, visibility .6s; }
+.welcome.is-hidden{ opacity: 0; visibility: hidden; }
+
+/* ---------- puzzle stage ---------- */
+.puzzle{
+    position: relative;
+    z-index: 10;
+    height: 100dvh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 18px;
+    padding: 24px;
+    text-align: center;
+    color: #fff;
+    animation: stageIn .7s ease both;
+}
+
+@keyframes stageIn{
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.speech{
+    max-width: 30ch;
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    text-shadow: 0 2px 14px rgba(6,12,30,.9);
+}
+
+/* card */
+.puzzle-card{
+    width: min(92vw, 520px);
+    padding: clamp(18px, 3vw, 30px);
+    display: grid;
+    gap: 18px;
+    background: rgba(8, 14, 36, .55);
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+}
+.puzzle-prompt{ font-size: 1.05rem; line-height: 1.5; }
+
+.hint-btn{
+    justify-self: center;
+    background: none;
+    border: 0;
+    color: rgba(255,255,255,.75);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.puzzle-feedback{ min-height: 1.4em; color: #ffb3b3; }
+.puzzle-feedback.ok{ color: #8dffc0; }
+
+@keyframes pop{
+    0%   { transform: scale(.6); }
+    60%  { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .puzzle{ animation: none; }
+}

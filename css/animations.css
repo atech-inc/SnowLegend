@@ -1,0 +1,20 @@
+/* left → right across the whole screen, starting just off the left edge */
+@keyframes fly{
+    from { left: -30%; }
+    to   { left: 110%; }
+}
+
+/* gentle up and down while flying */
+@keyframes bob{
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .sleigh{
+        animation: none;
+        left: 60%;           /* sits still in the sky instead */
+    }
+}
+
+

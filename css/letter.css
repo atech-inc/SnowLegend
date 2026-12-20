@@ -1,0 +1,338 @@
+/* ---------- hand the screen over from the puzzle ---------- */
+.puzzle{ transition: opacity .6s, visibility .6s; }
+.puzzle.is-hidden{ opacity: 0; visibility: hidden; animation: none; }
+
+/* ---------- letter stage ---------- */
+.letter-stage{
+    position: relative;
+    z-index: 10;
+    height: 100dvh;
+    display: grid;
+    place-content: safe center;
+    justify-items: center;
+    padding: 24px;
+    overflow-y: auto;
+    text-align: center;
+    color: #fff;
+    animation: stageIn .7s ease both;
+}
+
+/* =====================================================
+   Step 1: you, holding a present
+   ===================================================== */
+.gift-step{
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    transition: opacity .6s ease, translate .6s ease;
+}
+.gift-step.leaving{ opacity: 0; translate: 0 -14px; }
+
+.sender-wrap{ position: relative; }
+
+.sender{
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: scale .2s ease;
+}
+.sender:hover:not(:disabled){ scale: 1.04; }
+.sender:disabled{ cursor: default; }
+.sender:focus-visible{ outline: none; }
+/* a soft glow on the chibi replaces the yellow ring */
+.sender:focus-visible .sender-art img{
+    filter: drop-shadow(0 0 20px rgba(255,255,255,.75));
+}
+.sender.hop{ animation: senderHop .55s ease; }
+@keyframes senderHop{
+    0%   { translate: 0 0; }
+    40%  { translate: 0 -30px; }
+    70%  { translate: 0 0; }
+    85%  { translate: 0 -8px; }
+    100% { translate: 0 0; }
+}
+
+.sender-art{
+    display: grid;
+    place-items: center;
+    animation: charFloat 4s ease-in-out infinite;
+}
+.sender-art img{
+    display: block;
+    height: min(42vh, 360px);      /* the chibi's size: change this to make it bigger or smaller */
+    width: auto;
+    max-width: 88vw;
+    object-fit: contain;
+    filter: drop-shadow(0 0 16px rgba(200,220,255,.1));
+    transition: filter .2s;
+}
+/* placeholder until your chibi artwork exists */
+.sender-art.placeholder{
+    height: min(38vh, 320px);
+    aspect-ratio: 3 / 4;
+    align-content: center;
+    gap: 14px;
+    border: 1.5px dashed rgba(255,255,255,.5);
+    border-radius: 24px;
+    background: rgba(8,14,36,.35);
+    font-size: .85rem;
+    line-height: 1.4;
+    color: rgba(255,255,255,.7);
+}
+.sender-art.placeholder svg{
+    width: 34%;
+    fill: none;
+    stroke: #ffe9a8;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 8px rgba(255,233,168,.6));
+}
+
+.tap-hint{
+    font-size: .85rem;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: #ffe9a8;
+    text-shadow: 0 0 14px rgba(255,233,168,.6);
+    animation: hintPulse 2.4s ease-in-out infinite;
+    transition: opacity .3s;
+}
+.tap-hint.gone{ opacity: 0; animation: none; }
+@keyframes hintPulse{
+    0%, 100% { opacity: .55; }
+    50%      { opacity: 1; }
+}
+
+/* little stars that fly out when the present is tapped */
+.burst{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 6px rgba(255,233,168,.8));
+}
+.spark{
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--s, 6px);
+    height: var(--s, 6px);
+    background: #ffe9a8;
+    clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 36%);
+    translate: -50% -50%;
+    animation: sparkOut .95s ease-out forwards;
+}
+@keyframes sparkOut{
+    from { translate: -50% -50%; scale: .4; opacity: 1; }
+    to   { translate: calc(-50% + var(--dx)) calc(-50% + var(--dy)); scale: 1.6; opacity: 0; }
+}
+
+/* =====================================================
+   Step 2: the letter, in the same style as the puzzle card
+   ===================================================== */
+.letter-scene{
+    position: relative;
+    width: min(96vw, 980px);
+    display: grid;
+    justify-items: center;
+}
+
+.letter{
+    position: relative;
+    z-index: 1;
+    width: min(92vw, 560px);
+    padding: clamp(24px, 4vw, 40px);
+    display: grid;
+    gap: 14px;
+    text-align: left;
+    color: #fff;
+    background: rgba(8, 14, 36, .62);
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+    outline: none;
+    animation: letterRise .9s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes letterRise{
+    from { opacity: 0; transform: translateY(36px) scale(.97); }
+    to   { opacity: 1; transform: none; }
+}
+
+.letter-kicker{
+    font-size: clamp(.75rem, 1.5vw, .85rem);
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #ffe9a8;
+    text-shadow: 0 0 14px rgba(255,233,168,.6);
+}
+.letter-title{
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: .02em;
+    line-height: 1.2;
+    text-shadow: 0 2px 16px rgba(6,12,30,.9);
+}
+/* echoes the dashed lines on the character screen */
+.letter-divider{
+    border-top: 1.5px dashed rgba(255,255,255,.55);
+    margin: 2px 0 4px;
+}
+
+.letter-body{ display: grid; gap: 16px; }
+.letter p{
+    font-size: clamp(1rem, 2.3vw, 1.12rem);
+    line-height: 1.75;
+    color: rgba(255,255,255,.92);
+    white-space: pre-line;
+}
+.letter-closing{ margin-top: 6px; }
+.letter-from{
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: #ffe9a8;
+    text-shadow: 0 0 14px rgba(255,233,168,.4);
+}
+.letter-ps{ font-size: .95rem; color: rgba(255,255,255,.7); }
+
+/* each paragraph fades in after the one before it */
+.letter .line{
+    opacity: 0;
+    animation: lineIn .9s ease forwards;
+    animation-delay: calc(var(--i, 0) * 700ms + 700ms);
+}
+@keyframes lineIn{
+    from { opacity: 0; translate: 0 8px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+/* ---------- the recipient's chibi poses around the letter ---------- */
+.pose{
+    position: absolute;
+    z-index: 2;
+    width: clamp(110px, 15vw, 170px);
+    aspect-ratio: 3 / 4;
+    pointer-events: none;
+    animation:
+        poseIn .7s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 180ms + 500ms) both,
+        poseFloat 5s ease-in-out calc(1.4s + var(--i) * .5s) infinite;
+}
+.pose img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 14px rgba(200,220,255,.35));
+}
+/* placeholder until you add the artwork */
+.pose-ph{
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    border: 1.5px dashed rgba(255,255,255,.45);
+    border-radius: 20px;
+    background: rgba(8,14,36,.35);
+    font-size: .8rem;
+    letter-spacing: .08em;
+    color: rgba(255,255,255,.65);
+}
+@keyframes poseIn{
+    from { opacity: 0; scale: .6; }
+}
+@keyframes poseFloat{
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-7px); }
+}
+
+/* wide screens: two on each side of the letter */
+.pose-1{ left: 0;    top: 6%; }
+.pose-2{ right: 0;   top: 18%; }
+.pose-3{ left: 1%;   bottom: 4%; }
+.pose-4{ right: 1%;  bottom: 12%; }
+
+/* ---------- phones: poses peek over the top and bottom corners ---------- */
+@media (max-width: 820px){
+    .letter-scene{ width: min(92vw, 560px); padding-block: 62px; }
+    .pose{ width: clamp(64px, 19vw, 96px); }
+    .pose-1{ left: 4%;  top: 0;    bottom: auto; right: auto; translate: 0 -2%; }
+    .pose-2{ right: 4%; top: 0;    bottom: auto; left: auto;  translate: 0 -2%; }
+    .pose-3{ left: 4%;  bottom: 0; top: auto;    right: auto; translate: 0 2%; }
+    .pose-4{ right: 4%; bottom: 0; top: auto;    left: auto;  translate: 0 2%; }
+    .pose-ph{ font-size: .7rem; border-radius: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .sender-art, .tap-hint, .pose{ animation: none; }
+    .sender.hop{ animation: none; }
+    .letter{ animation: none; }
+    .letter .line{ animation: none; opacity: 1; }
+    .gift-step{ transition: none; }
+}
+
+/* ---------- sleigh drop ---------- */
+.drop-layer{
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    overflow: hidden;
+    pointer-events: none;
+}
+.drop-sleigh{
+    position: absolute;
+    left: 0;
+    top: 9vh;
+    will-change: transform;
+}
+.drop-sleigh img{
+    display: block;
+    height: clamp(70px, 15vh, 140px);
+    width: auto;
+    opacity: .9;
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 0 12px rgba(190,215,255,.4));
+    animation: dropBob 1.4s ease-in-out infinite;
+}
+@keyframes dropBob{
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+.drop-gift{
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 46px;
+    height: 46px;
+    will-change: transform;
+    filter: drop-shadow(0 0 8px rgba(255,233,168,.7));
+}
+.drop-gift svg{
+    width: 100%;
+    height: 100%;
+    fill: rgba(255,233,168,.14);
+    stroke: #ffe9a8;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* held back until the present has landed */
+.pre-drop{ visibility: hidden; }
+.sender-wrap.pop-in{
+    transform-origin: 50% 100%;
+    animation: senderPop .7s cubic-bezier(.2,1.4,.4,1) both;
+}
+@keyframes senderPop{
+    from { opacity: 0; scale: .2; }
+    to   { opacity: 1; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .drop-sleigh img{ animation: none; }
+    .sender-wrap.pop-in{ animation: none; }
+}
