@@ -52,7 +52,7 @@ const RECIPIENTS = [
         welcome: 'assets/characters/Naomi_Chibi.svg',
         thinking: '',
         walking: 'assets/characters/Naomi_chibi_walking.svg',
-        success: 'assets/characters/Naomi_chibi_celebrate.svg',
+        success: 'assets/characters/Naomi_chibi_celebration.svg',
         letterPoses: ['', '', '', '']         // four different poses of her chibi
     },
     animal: { name: 'Lioness', emoji: '🦁', image: '', why: 'Bold, regal and unshakable.' },
